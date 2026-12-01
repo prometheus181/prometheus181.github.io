@@ -351,6 +351,140 @@ When toasts pile up, stack them behind the newest so they don&#x27;t cover the p
       <div class="tline sp"></div>
     </details>
     <div class="tline sp"></div>
+    <details class="vid" open>
+      <summary>19 principles of UX &amp; animation, part 3</summary>
+      <div class="tline sp"></div>
+      <div class="tline">1  scroll snap           <span class="dim">Land on a whole card.</span></div>
+      <div class="tline">2  jakob&#x27;s law           <span class="dim">Put it where every other app does.</span></div>
+      <div class="tline">3  object constancy      <span class="dim">Slide rows to their new spots.</span></div>
+      <div class="tline">4  labor illusion        <span class="dim">Show the work while they wait.</span></div>
+      <div class="tline">5  poka-yoke             <span class="dim">Type the name before you delete.</span></div>
+      <div class="tline">6  hover delay           <span class="dim">First tooltip waits, the rest don&#x27;t.</span></div>
+      <div class="tline">7  goal gradient         <span class="dim">Give people a head start.</span></div>
+      <div class="tline">8  spatial model         <span class="dim">Forward from the right, back to the right.</span></div>
+      <div class="tline">9  tesler&#x27;s law          <span class="dim">The app carries the complexity.</span></div>
+      <div class="tline">10 sticky headers        <span class="dim">Pin the section title.</span></div>
+      <div class="tline">11 feedforward           <span class="dim">Show the result before they commit.</span></div>
+      <div class="tline">12 fling                 <span class="dim">A quick flick closes it.</span></div>
+      <div class="tline">13 spinner delay         <span class="dim">Wait 300ms before a spinner.</span></div>
+      <div class="tline">14 common region         <span class="dim">One box reads as one group.</span></div>
+      <div class="tline">15 recognition           <span class="dim">Show options, don&#x27;t make them remember.</span></div>
+      <div class="tline">16 signifiers            <span class="dim">Hint at what&#x27;s possible.</span></div>
+      <div class="tline">17 proximity             <span class="dim">Close together means related.</span></div>
+      <div class="tline">18 postel&#x27;s law          <span class="dim">Accept messy input, clean it up.</span></div>
+      <div class="tline">19 aesthetic-usability   <span class="dim">Pretty feels easier to use.</span></div>
+      <div class="tline sp"></div>
+      <div class="tline">   A Claude Code skill. Claude uses these sizes, timings and rules whenever it builds or reviews a screen.</div>
+      <div class="tline dim">   1. copy the skill below</div>
+      <div class="tline dim">   2. in claude code: save this as ~/.claude/skills/ui-principles-3/SKILL.md</div>
+      <div class="tline dim">   3. new session, then: review the UI on this page</div>
+      <div class="tline sp"></div>
+      <button class="btn" data-copy="ui-principles-3-md" type="button">[copy]  SKILL.md</button>
+      <div class="tline sp"></div>
+      <details class="vid">
+        <summary>read SKILL.md</summary>
+        <div class="tline sp"></div>
+        <div class="tline" id="ui-principles-3-md">---
+name: ui-principles-3
+description: Use when building or reviewing carousels, lists that reorder, loading and waiting states, delete flows, tooltips, onboarding checklists, screen transitions, address and phone forms, bottom sheets, pricing pages, settings or any screen people tap and wait on. Applies 19 UX principles (scroll snap through aesthetic-usability) with concrete sizes, timings and thresholds, and flags where a design breaks them.
+---
+
+# UI principles: part 3
+
+Use this whenever you build or review an interface people click, swipe, type into or wait on. Every principle below has a number or a rule you can apply directly. Pick the ones that fit the screen. Most screens need four or five, not all nineteen.
+
+When you build, apply the rules quietly and mention the important choices in one line each. When you review, list each problem with the principle it breaks, where it happens, and the fix.
+
+## 1. Scroll snap
+
+A flicked carousel should always land on a whole card. Put `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` (or `center`) on each card. Add `scroll-snap-stop: always` when each card is a step people shouldn&#x27;t skip, like photos in a post. Move the counter and the page dots by exactly one per card. For vertical content taller than the screen, use `proximity` instead of `mandatory`, or parts of it can become impossible to reach.
+
+## 2. Jakob&#x27;s law
+
+People spend most of their time in other apps, so they expect yours to work the same way. Put things where everyone else does: logo top-left linking home, search at the top, cart and account top-right, settings in the app&#x27;s own menu, back at the top-left on iOS. Windows 8 removed the Start button and Windows 8.1 put it back a year later. Only break a convention when the gain is big, and teach the new spot the first time.
+
+## 3. Object constancy
+
+When a list sorts, filters or reorders, slide each item from its old spot to its new one. Never let rows teleport. Use FLIP: measure the old positions, apply the new order, offset each item back with `transform`, then animate the offset to zero over 250 to 400ms with ease-out. Motion&#x27;s `layout` prop does this for you. Keep item keys stable so the same element moves. Under `prefers-reduced-motion`, crossfade instead.
+
+## 4. Labor illusion
+
+Show the work while people wait and the wait feels worth it. In Buell and Norton&#x27;s study (Harvard, 2011), people rated a service higher when they could see it working, even when it took longer. Name each real step as it happens (&quot;Checking United&quot;, &quot;Checking Air Canada&quot;), about one per second, and fill results in as they arrive. Only show work that is really happening, and never add a delay to something that is already fast.
+
+## 5. Poka-yoke
+
+Make big mistakes hard to make. For anything that can&#x27;t be undone, like deleting a repo or an account, ask people to type its name and keep the delete button disabled until it matches exactly (GitHub does this). Name the action on the button (&quot;Delete pixel-garden&quot;). For everything else, prevent errors with constraints instead of warnings: disable options that can&#x27;t work, use the right input type, and limit what a field accepts. If an action can be undone, skip the check and offer Undo.
+
+## 6. Hover delay
+
+The first tooltip should wait. After that, the rest should open instantly as people skim. Wait about 500 to 700ms before the first one (Radix defaults to 700ms, VS Code to 500ms), then open neighbouring tooltips with no delay as long as the cursor moves between them within about 300ms (Radix&#x27;s `skipDelayDuration`). Close on leave right away. Never put anything people need only in a tooltip, since touch screens can&#x27;t hover.
+
+## 7. Goal gradient
+
+People speed up as they get closer to a goal, so give them a head start. In Kivetz, Urminsky and Zheng&#x27;s coffee-card study (2006), a 12-stamp card with 2 stamps already filled was finished faster than a 10-stamp card starting empty. In setup checklists, count the steps people have already done (account created, email verified) so the bar starts partly full. Show the percent and the steps left, and put the shortest remaining task next.
+
+## 8. Spatial model
+
+Screens should have places. Going forward slides the new screen in from the right, and going back slides it out to the right. Sheets and modals come up from the bottom and go back down. Use the platform&#x27;s own push and pop (about 350ms on iOS) and support the left-edge swipe back. Switching tabs doesn&#x27;t move through space, so don&#x27;t slide it. Keep directions the same across the whole app, and mirror them for right-to-left languages.
+
+## 9. Tesler&#x27;s law
+
+Every task has some complexity that can&#x27;t be removed. The only question is whether the app carries it or the person does (Larry Tesler). Move it to the app: fill city and state from the ZIP code as soon as the fifth digit is typed, detect the card type from the first digits, default the country from the locale, and accept pasted addresses. Always let people change what was filled in.
+
+## 10. Sticky headers
+
+Pin the section title to the top so people always know where they are in a long list. Use `position: sticky; top: 0` on each section header so the next header pushes the current one off, like iOS Contacts. Give stuck headers a solid background so rows don&#x27;t show through, and keep them short so they don&#x27;t eat the screen on mobile. Add the index strip on the right when the list is alphabetical and longer than a few screens.
+
+## 11. Feedforward
+
+Show the result before people commit. Word&#x27;s Live Preview restyles the selected text as you hover over each font, and only applies it on click. Drop zones should highlight while something is dragged over them, sliders should show the value live, and buttons should say what will happen (&quot;Delete 3 files&quot;, not &quot;OK&quot;). Undo the preview the moment the pointer leaves.
+
+## 12. Fling
+
+A quick flick should close a sheet even if it barely moved. Close on distance or speed, whichever comes first: past about 25% of the sheet&#x27;s height, or released downward faster than about 0.4px per ms (Vaul&#x27;s defaults). Otherwise spring it back up. Continue the close animation from the release velocity so it doesn&#x27;t stall. Keep a visible close button too, since not everyone swipes.
+
+## 13. Spinner delay
+
+Fast loads shouldn&#x27;t flash a spinner. Wait about 300ms before showing one (GitHub&#x27;s Primer `Spinner` with `delay=&quot;short&quot;`), so anything faster just appears. Once a spinner is showing, keep it up for at least about 500ms so it doesn&#x27;t blink on and off. Keep the old content in place while the new content loads instead of blanking the screen.
+
+## 14. Common region
+
+Things inside the same box read as one group (Palmer, 1992). Give each plan, card or setting group its own background or border, and keep the padding inside the box bigger than the gap between boxes. Use one level of boxes, two at most. A box inside a box inside a box stops meaning anything.
+
+## 15. Recognition
+
+Show the options instead of making people remember them (Nielsen&#x27;s sixth heuristic). Put frequent and recent choices in reach, like Slack&#x27;s row of frequently used reactions above the menu. Use visible menus, autocomplete and recent searches over typed commands and codes. Keep shortcuts and typed commands as a faster path for experts, never the only one.
+
+## 16. Signifiers
+
+Give a small hint so people know what&#x27;s possible (Don Norman). Drag handles on sheets, chevrons on rows that open, a cut-off last card on a row that scrolls. When a tap misses a gesture, answer it with a hint instead of nothing: from iOS 5.1 to iOS 7, tapping the lock screen camera made the screen jump up and bounce, showing that it slides up. Hints should be small and short (about 300 to 500ms) and never block the screen.
+
+## 17. Proximity
+
+Keep related things close and push everything else away. Space inside a group should be at most half the space between groups (for example 4 to 8px inside a result, 24 to 32px between results). A label belongs closer to its own field than to the field above it. Google draws no lines between search results, so spacing alone shows where each one ends.
+
+## 18. Postel&#x27;s law
+
+Be liberal in what you accept and strict in what you send. Accept phone numbers typed as &quot;613.555 0199&quot;, &quot;(613) 555-0199&quot; or &quot;+1 613 555 0199&quot;, strip everything but the digits, then show it back in one clean format. Accept dates like &quot;tom 5pm&quot; or &quot;next fri&quot;. Reject input only when the meaning is wrong, never because of spaces, dashes, dots or case. Store one normalized format.
+
+## 19. Aesthetic-usability
+
+People find good-looking interfaces easier to use, even when they work the same (Kurosu and Kashimura, 1995). Polish the actions people use most: Twitter&#x27;s 2015 like heart swells and bursts where the old star just turned yellow. Beauty also hides problems, so in usability tests watch what people do, not just what they say.
+
+## Quick checks before you ship
+
+- Does every swipe land on a whole card, and does every list reorder by sliding?
+- Are the main things where other apps put them?
+- Does anything that can&#x27;t be undone need its name typed first?
+- Do fast loads skip the spinner, and do slow ones name the work?
+- Is the app filling in what it can, and accepting input however it&#x27;s typed?
+- Can people see the result before they commit?
+- Does it still work with `prefers-reduced-motion` turned on?
+</div>
+      </details>
+      <div class="tline sp"></div>
+    </details>
+    <div class="tline sp"></div>
     <div class="tline dim">&gt; <a href="index.html">home/</a>  <a href="amoeba.html">amoeba/</a>  <a href="contact.html">contact/</a> <span class="term-caret">█</span></div>
   </main>
 
