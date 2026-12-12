@@ -325,6 +325,17 @@ html {
   break-inside: avoid;
 }
 
+@media (hover: hover) {
+  .cols .dim {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .cols .tline:hover .dim {
+    opacity: 1;
+  }
+}
+
 .vid summary {
   display: block;
   padding: 14px 16px;
