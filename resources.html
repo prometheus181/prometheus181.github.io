@@ -553,8 +553,13 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
     </div>
     <div class="tline sp"></div>
     <div class="tline dim">design/</div>
-    <details class="vid">
-      <summary>great websites</summary>
+    <div class="menu">
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="d-1">great websites</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="d-2">vibecoder tools</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="d-3">font</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="d-4">sound</button>
+    </div>
+    <div class="mpanel" id="d-1" hidden>
       <div class="tline sp"></div>
       <div class="tline">1  immersive garden         <a href="https://immersive-g.com" target="_blank" rel="noopener">immersive-g.com</a></div>
       <div class="tline">   The whole site is carved out of white plaster and shifts as you move your mouse.</div>
@@ -583,17 +588,16 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       <div class="tline">9  mecha corporation        <a href="https://mechacorp.ai" target="_blank" rel="noopener">mechacorp.ai</a></div>
       <div class="tline">   A robot dog in a 3D scene where the objects are buttons you click.</div>
       <div class="tline sp"></div>
-      <div class="tline">10  igloo                    <a href="https://www.igloo.inc" target="_blank" rel="noopener">igloo.inc</a></div>
+      <div class="tline">10 igloo                    <a href="https://www.igloo.inc" target="_blank" rel="noopener">igloo.inc</a></div>
       <div class="tline">   A 3D penguin made of dust that blows apart when you move your cursor through it.</div>
       <div class="tline sp"></div>
-      <div class="tline">11  active theory            <a href="https://activetheory.net/work" target="_blank" rel="noopener">activetheory.net</a></div>
+      <div class="tline">11 active theory            <a href="https://activetheory.net/work" target="_blank" rel="noopener">activetheory.net</a></div>
       <div class="tline">   Halfway down, a glass spine covered in flowers runs down the middle and every project spirals around it.</div>
       <div class="tline sp"></div>
       <div class="tline dim">   to copy one: <a href="https://github.com/JCodesMore/ai-website-cloner-template" target="_blank" rel="noopener">ai website cloner</a>, a Claude Code skill. Run /clone-website with the URL and it rebuilds the site.</div>
       <div class="tline sp"></div>
-    </details>
-    <details class="vid">
-      <summary>vibe coder websites</summary>
+    </div>
+    <div class="mpanel" id="d-2" hidden>
       <div class="tline sp"></div>
       <div class="tline">1  react bits               <a href="https://reactbits.dev" target="_blank" rel="noopener">reactbits.dev</a></div>
       <div class="tline">   3D photo galleries, tilting cards and pixel animations you can copy straight into your site.</div>
@@ -616,9 +620,8 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       <div class="tline">7  bklit ui                 <a href="https://ui.bklit.com" target="_blank" rel="noopener">ui.bklit.com</a></div>
       <div class="tline">   Every interactive chart you may possibly need.</div>
       <div class="tline sp"></div>
-    </details>
-    <details class="vid">
-      <summary>font websites</summary>
+    </div>
+    <div class="mpanel" id="d-3" hidden>
       <div class="tline sp"></div>
       <div class="tline">1  death of typography      <a href="https://deathoftypography.com" target="_blank" rel="noopener">deathoftypography.com</a></div>
       <div class="tline">   A group of designers from Singapore making fonts nobody else has, and their newest fonts are free to use.</div>
@@ -629,9 +632,8 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       <div class="tline">3  republish                <a href="https://republi.sh" target="_blank" rel="noopener">republi.sh</a></div>
       <div class="tline">   Fonts inspired by real shop signs photographed on the streets of Vietnam.</div>
       <div class="tline sp"></div>
-    </details>
-    <details class="vid">
-      <summary>sound libraries</summary>
+    </div>
+    <div class="mpanel" id="d-4" hidden>
       <div class="tline sp"></div>
       <div class="tline">1  the sounds resource      <a href="https://sounds.spriters-resource.com" target="_blank" rel="noopener">sounds.spriters-resource.com</a></div>
       <div class="tline">   Real sounds from the games you grew up with, like the Super Mario coin and power-up.</div>
@@ -642,7 +644,7 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       <div class="tline">3  josh comeau's button sounds  <a href="https://buttons.joshwcomeau.com" target="_blank" rel="noopener">buttons.joshwcomeau.com</a></div>
       <div class="tline">   Real recordings of keyboards, mice and other devices, free to download on GitHub.</div>
       <div class="tline sp"></div>
-    </details>
+    </div>
     <div class="tline sp"></div>
     <div class="tline dim">&gt; <a href="index.html">home/</a>  <a href="amoeba.html">amoeba/</a>  <a href="contact.html">contact/</a> <span class="term-caret">█</span></div>
   </main>
@@ -650,7 +652,7 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
   <script>    document.querySelectorAll('.mtab').forEach(function (t) {
       t.addEventListener('click', function () {
         var open = t.getAttribute('aria-expanded') !== 'true';
-        document.querySelectorAll('.mtab').forEach(function (o) {
+        t.parentNode.querySelectorAll('.mtab').forEach(function (o) {
           o.setAttribute('aria-expanded', 'false');
           document.getElementById(o.getAttribute('aria-controls')).hidden = true;
         });
