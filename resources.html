@@ -17,9 +17,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ASCII portrait of Kenneth Lee">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=74c14f64" type="image/svg+xml">
-  <link rel="stylesheet" href="css/tokens.css?v=74c14f64">
-  <link rel="stylesheet" href="css/site.css?v=74c14f64">
+  <link rel="icon" href="favicon.svg?v=cc88fc5d" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css?v=cc88fc5d">
+  <link rel="stylesheet" href="css/site.css?v=cc88fc5d">
 </head>
 <body class="term-page">
 
@@ -27,15 +27,23 @@
     <div class="tline dim">&gt; ls resources/</div>
     <div class="tline sp"></div>
     <div class="tline dim">claude-code/</div>
-    <details class="vid">
-      <summary>skillopt</summary>
+    <div class="menu">
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-1">skillopt</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-2">text animations</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-3">design tools</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-4">ux principles</button>
+    </div>
+    <div class="mpanel" id="cc-1" hidden>
       <div class="tline sp"></div>
       <div class="tline">skillopt                 <a href="https://github.com/microsoft/SkillOpt" target="_blank" rel="noopener">github.com/microsoft/SkillOpt</a></div>
       <div class="tline">   Microsoft's open-source tool. Plugs into Claude Code and improves your skills overnight from your own sessions.</div>
       <div class="tline sp"></div>
-    </details>
-    <details class="vid">
-      <summary>text animations</summary>
+    </div>
+    <div class="mpanel" id="cc-2" hidden>
+      <div class="skillbar">
+        <button class="btn" data-copy="text-animations-md" type="button">[copy]  skill</button>
+        <button class="btn" data-view="text-animations-md" type="button">[view]  skill</button>
+      </div>
       <div class="tline sp"></div>
       <div class="tline">1  split-flap            <span class="dim">Tiles flip through the alphabet and stop.</span></div>
       <div class="tline">2  typewriter            <span class="dim">Types with a human rhythm.</span></div>
@@ -57,14 +65,11 @@
       <div class="tline">18 strike and replace    <span class="dim">Cross out the old word, bring in the new one in gold.</span></div>
       <div class="tline sp"></div>
       <div class="tline">   A Claude Code skill. Claude uses these timings and tricks whenever it animates text for you.</div>
-      <div class="tline dim">   1. copy the skill below</div>
+      <div class="tline dim">   1. press [copy]  skill</div>
       <div class="tline dim">   2. in claude code: save this as ~/.claude/skills/text-animations/SKILL.md</div>
       <div class="tline dim">   3. new session, then: add a split-flap animation to my hero title</div>
       <div class="tline sp"></div>
-      <button class="btn" data-copy="text-animations-md" type="button">[copy]  SKILL.md</button>
-      <div class="tline sp"></div>
-      <details class="vid">
-        <summary>read SKILL.md</summary>
+      <div class="skillmd" hidden>
         <div class="tline sp"></div>
         <div class="tline" id="text-animations-md">---
 name: text-animations
@@ -165,11 +170,10 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
 - Does a screen reader get the full text once?
 - Is it off under reduced motion?
 </div>
-      </details>
+      </div>
       <div class="tline sp"></div>
-    </details>
-    <details class="vid">
-      <summary>design tools</summary>
+    </div>
+    <div class="mpanel" id="cc-3" hidden>
       <div class="tline sp"></div>
       <div class="tline">1  impeccable               <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">github.com/pbakaus/impeccable</a></div>
       <div class="tline">   Removes the default Claude-looking features you find on every site.</div>
@@ -191,9 +195,12 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       <div class="tline">   Turns any static photo into a 3D object you can spin around.</div>
       <div class="tline dim">   npx --yes img2threejs@latest install</div>
       <div class="tline sp"></div>
-    </details>
-    <details class="vid wide">
-      <summary>ux principles</summary>
+    </div>
+    <div class="mpanel wide" id="cc-4" hidden>
+      <div class="skillbar">
+        <button class="btn" data-copy="ux-principles-md" type="button">[copy]  skill</button>
+        <button class="btn" data-view="ux-principles-md" type="button">[view]  skill</button>
+      </div>
       <div class="tline sp"></div>
       <div class="cols">
       <div class="tline">1  proximity                     <span class="dim">Close together means related.</span></div>
@@ -257,14 +264,11 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       </div>
       <div class="tline sp"></div>
       <div class="tline">   A Claude Code skill. Claude applies these 58 rules every time it builds or reviews a screen.</div>
-      <div class="tline dim">   1. copy the skill below</div>
+      <div class="tline dim">   1. press [copy]  skill</div>
       <div class="tline dim">   2. in claude code: save this as ~/.claude/skills/ux-principles/SKILL.md</div>
       <div class="tline dim">   3. new session, then: review the UX on this page</div>
       <div class="tline sp"></div>
-      <button class="btn" data-copy="ux-principles-md" type="button">[copy]  SKILL.md</button>
-      <div class="tline sp"></div>
-      <details class="vid">
-        <summary>read SKILL.md</summary>
+      <div class="skillmd" hidden>
         <div class="tline sp"></div>
         <div class="tline" id="ux-principles-md">---
   name: ux-principles
@@ -544,9 +548,9 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
   - Is the app filling in what it can, and accepting input however it&#x27;s typed?
   - Can people see the result before they commit?
   </div>
-      </details>
+      </div>
       <div class="tline sp"></div>
-    </details>
+    </div>
     <div class="tline sp"></div>
     <div class="tline dim">design/</div>
     <details class="vid">
@@ -643,12 +647,32 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
     <div class="tline dim">&gt; <a href="index.html">home/</a>  <a href="amoeba.html">amoeba/</a>  <a href="contact.html">contact/</a> <span class="term-caret">█</span></div>
   </main>
 
-  <script>    document.querySelectorAll('[data-copy]').forEach(function (b) {
+  <script>    document.querySelectorAll('.mtab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        var open = t.getAttribute('aria-expanded') !== 'true';
+        document.querySelectorAll('.mtab').forEach(function (o) {
+          o.setAttribute('aria-expanded', 'false');
+          document.getElementById(o.getAttribute('aria-controls')).hidden = true;
+        });
+        if (open) {
+          t.setAttribute('aria-expanded', 'true');
+          document.getElementById(t.getAttribute('aria-controls')).hidden = false;
+        }
+      });
+    });
+    document.querySelectorAll('[data-view]').forEach(function (b) {
+      var md = document.getElementById(b.dataset.view).closest('.skillmd');
+      b.addEventListener('click', function () {
+        md.hidden = !md.hidden;
+        b.textContent = md.hidden ? '[view]  skill' : '[hide]  skill';
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
       var src = document.getElementById(b.dataset.copy), text = b.textContent;
       var label = function (t) { b.textContent = t; setTimeout(function () { b.textContent = text; }, 1600); };
       b.addEventListener('click', function () {
         var select = function () {
-          src.closest('details').open = true;
+          src.closest('.skillmd').hidden = false;
           var r = document.createRange(); r.selectNodeContents(src);
           var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
           label('[selected]  press copy');
@@ -657,6 +681,6 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       });
     });
 </script>
-  <script src="js/cursor.js?v=74c14f64"></script>
+  <script src="js/cursor.js?v=cc88fc5d"></script>
 </body>
 </html>

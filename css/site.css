@@ -305,15 +305,67 @@ html {
   white-space: pre-wrap;
 }
 
-.vid.wide {
-  max-width: none;
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 820px;
+  white-space: normal;
+  padding: 0 0 0 1px;
 }
 
-.vid.wide > summary,
-.vid.wide > .btn,
-.vid.wide > .tline,
-.vid.wide > details {
+.mtab {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 0 -1px -1px;
+  padding: 14px 16px;
+  border: 1px solid var(--text);
+  background: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: left;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.mtab::before {
+  content: "[+]  ";
+}
+
+.mtab[aria-expanded="true"]::before {
+  content: "[-]  ";
+}
+
+.mtab:hover,
+.mtab[aria-expanded="true"] {
+  background: var(--text);
+  color: #000;
+}
+
+.mpanel {
+  white-space: normal;
+}
+
+.mpanel > *:not(.cols) {
   max-width: 820px;
+}
+
+.mpanel .tline {
+  white-space: pre-wrap;
+}
+
+.skillbar {
+  display: flex;
+}
+
+.skillbar .btn + .btn {
+  margin-left: -1px;
+}
+
+.mpanel .skillbar .btn {
+  width: auto;
+  flex: 1;
 }
 
 .cols {
@@ -347,7 +399,8 @@ html {
   white-space: pre-wrap;
 }
 
-.vid .btn {
+.vid .btn,
+.mpanel .btn {
   display: block;
   width: 100%;
   padding: 14px 16px;
@@ -362,7 +415,8 @@ html {
   cursor: pointer;
 }
 
-.vid .btn:hover {
+.vid .btn:hover,
+.mpanel .btn:hover {
   background: var(--text);
   color: #000;
 }
@@ -427,7 +481,9 @@ html {
   }
 
   .vid summary,
-  .vid .btn {
+  .vid .btn,
+  .mtab,
+  .mpanel .btn {
     padding: 10px 12px;
     font-size: 10px;
     line-height: 12px;
