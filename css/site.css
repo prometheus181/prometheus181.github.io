@@ -305,6 +305,26 @@ html {
   white-space: pre-wrap;
 }
 
+.vid.wide {
+  max-width: none;
+}
+
+.vid.wide > summary,
+.vid.wide > .btn,
+.vid.wide > .tline,
+.vid.wide > details {
+  max-width: 820px;
+}
+
+.cols {
+  column-width: 80ch;
+  column-gap: 4ch;
+}
+
+.cols .tline {
+  break-inside: avoid;
+}
+
 .vid summary {
   display: block;
   padding: 14px 16px;
