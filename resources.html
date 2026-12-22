@@ -32,6 +32,7 @@
       <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-2">text animations</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-3">design tools</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-4">ux principles</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-5">unslop writing</button>
       <span class="mbreak"></span>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="d-1">great websites</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="d-2">vibecoder tools</button>
@@ -554,6 +555,112 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
   - Is the app filling in what it can, and accepting input however it&#x27;s typed?
   - Can people see the result before they commit?
   </div>
+      </div>
+      <div class="tline sp"></div>
+    </div>
+    <div class="mpanel" id="cc-5" hidden>
+      <div class="tline sp"></div>
+      <div class="tline">1  nominalization        <span class="dim">Turns verbs into nouns to sound smarter.</span></div>
+      <div class="tline">2  copula avoidance      <span class="dim">Does anything to avoid saying "is".</span></div>
+      <div class="tline">3  elegant variation     <span class="dim">Swaps in a new word so it never repeats itself.</span></div>
+      <div class="tline">4  weasel wording        <span class="dim">Backs up a claim with experts it never names.</span></div>
+      <div class="tline">5  metadiscourse         <span class="dim">Announces the point instead of making it.</span></div>
+      <div class="tline">6  chiasmus              <span class="dim">Flips the sentence for drama.</span></div>
+      <div class="tline">7  asyndetic tricolon    <span class="dim">Lists three things with no "and".</span></div>
+      <div class="tline">8  parataxis             <span class="dim">Chops sentences up so every period is a dramatic pause.</span></div>
+      <div class="tline">9  -ing tail             <span class="dim">Adds a phrase telling you why the fact matters.</span></div>
+      <div class="tline">10 negative parallelism  <span class="dim">Corrects a mistake nobody made.</span></div>
+      <div class="tline">11 hypophora             <span class="dim">Asks a question nobody asked, then answers it.</span></div>
+      <div class="tline">12 anaphora              <span class="dim">Starts every sentence the same way.</span></div>
+      <div class="tline">13 procatalepsis         <span class="dim">Defends itself against an argument nobody made.</span></div>
+      <div class="tline">14 epiphonema            <span class="dim">Ends the paragraph on a line that's trying to sound deep.</span></div>
+      <div class="tline sp"></div>
+      <div class="tline">   A Claude Code skill. Claude takes these 14 signs of AI writing out of anything you give it.</div>
+      <div class="tline dim">   1. press [copy]  skill below</div>
+      <div class="tline dim">   2. in claude code: save this as ~/.claude/skills/unslop-writing/SKILL.md</div>
+      <div class="tline dim">   3. new session, then: unslop this caption</div>
+      <div class="tline sp"></div>
+      <div class="skillbar">
+        <button class="btn" data-copy="unslop-writing-md" type="button">[copy]  skill</button>
+        <button class="btn" data-view="unslop-writing-md" type="button">[view]  skill</button>
+      </div>
+      <div class="skillmd" hidden>
+        <div class="tline sp"></div>
+        <div class="tline" id="unslop-writing-md">---
+name: unslop-writing
+description: Use when writing, rewriting or checking any text a person will read (posts, captions, emails, essays, cover letters, blog posts, landing pages, scripts), or when someone says it sounds like AI, sounds like ChatGPT, or asks to make it sound human. Covers 14 signs of AI writing - nominalization, copula avoidance, elegant variation, weasel wording, metadiscourse, chiasmus, asyndetic tricolon, parataxis, the -ing tail, negative parallelism, hypophora, anaphora, procatalepsis and epiphonema.
+---
+
+# Unslop writing: 14 signs
+
+People have always used these. AI puts them in every paragraph, and that is what gives it away. Take them out and say the plain thing in their place.
+
+## The 14 signs
+
+| # | Sign | What it's doing | Looks like | Write this |
+|---|---|---|---|---|
+| 1 | Chiasmus | Flips the sentence for drama | We don't use tools. Tools use us. | We rely on our tools too much. |
+| 2 | Asyndetic tricolon | Lists three things with no "and" | Faster. Cheaper. Better. | It's faster and costs less. |
+| 3 | Parataxis | Chops sentences up so every period is a dramatic pause | We shipped. It broke. Silence. | It broke right after we shipped it. |
+| 4 | The -ing tail | Adds a phrase telling you why the fact matters | They raised $10M, highlighting their growing influence. | They raised $10M. |
+| 5 | Negative parallelism | Corrects a mistake nobody made | It's not a tool. It's a movement. | Name what it does. |
+| 6 | Hypophora | Asks a question nobody asked, then answers it | We raised our prices. The result? More sales. | Sales went up after we raised our prices. |
+| 7 | Anaphora | Starts every sentence the same way | We checked the logs. We checked the config. | We checked the logs and the config. |
+| 8 | Procatalepsis | Defends itself against an argument nobody made | Meetings waste time. Don't get me wrong, some are useful. | Most of our meetings waste time. |
+| 9 | Epiphonema | Ends the paragraph on a line that's trying to sound deep | She called her sister. Sometimes, that's all we need. | She called her sister. |
+| 10 | Metadiscourse | Announces the point instead of making it | It is important to note that sleep affects grades. | Sleep affects grades. |
+| 11 | Nominalization | Turns verbs into nouns to sound smarter | The author makes an argument for later start times. | The author argues for later start times. |
+| 12 | Copula avoidance | Does anything to avoid saying "is" | The library serves as a study space. | The library is a study space. |
+| 13 | Elegant variation | Swaps in a new word so it never repeats itself | Students need sleep. Learners also need food. | Students need sleep and food. |
+| 14 | Weasel wording | Backs up a claim with experts it never names | Experts claim that homework is harmful. | Name who said it, or say it as your own opinion. |
+
+## How to do it
+
+1. List what's really there: names, numbers, dates, reasons, events, and also the writer's opinions, feelings, jokes and odd little details.
+2. Write it again from that list, the way this person would tell it to someone they know. Join related facts with and, but, so, because, when. Use contractions. Mix long and short sentences.
+3. End on the last real fact, or on what the reader should do next if the piece asks them to do something. When the final sentence could end a different piece on a different topic, delete it.
+4. Check the last sentence of every paragraph, then the first. That's where most of these hide. Then go through the verbs: use is, are and has, and turn "made a decision" back into "decided".
+5. Compare with the list from step 1. Every fact, opinion and feeling is still there, and nothing new has appeared.
+6. Read it out loud. If it sounds like a report, two or three sentences in a row have the same shape. Join some, and put the most interesting detail where people will notice it.
+
+Return only the finished text. If someone asks you to check their writing instead, quote each sign, name it, and give the plain version.
+
+## The ones that survive a rewrite
+
+**The deep ending comes back as advice.** "Sometimes less is more" turns into "Now we look for things to remove first." Both are the moral of the story. Stop one sentence earlier.
+
+**The argument nobody made comes back as a polite aside.** "Don't get me wrong, meetings matter" turns into "Meetings still matter, of course." Delete the whole thought. Keep it only when the writer names a real person or group who disagrees.
+
+**The contrast comes back softer.** "It's not a scheduling problem, it's a trust problem" turns into "You could call it scheduling, but I think it's trust." Write the half that's true: "People didn't trust each other to work without being watched."
+
+**The unnamed experts stay.** If the text never says who they are, you can't either, so don't make up a name or a study. Use the source if the writer gave one. Otherwise state the claim plainly as the writer's view ("I think homework does more harm than good") or cut it, and tell the writer that line needs a source.
+
+**A slogan turns into a made-up fact.** When a line has no fact in it, there is nothing to rewrite. Cut it. Leave the text shorter.
+
+## Keep the person in it
+
+Once the signs are gone it should still sound like a person talking. Match how casual the piece is: a caption can joke and complain, a cover letter can be warm, and an essay can take a side. A plain sentence with an opinion in it sounds more human than a clever one: "My knee gave out at km 17 and I was furious about it."
+
+Use only feelings and details the writer gave you. When you're writing from scratch and they gave you almost none, write it with what you have, then add one line after the text asking for the detail that would help most, such as "What did the last 4 km feel like? I'll add it in."
+
+## When to leave it alone
+
+- Text a person wrote that has one of these once, on purpose. One good question or one short sentence is style.
+- Quotes, lyrics, legal text, titles and names.
+- A real list of three things, joined with "and".
+- A question the reader would really ask, such as an FAQ heading.
+
+When a text is already plain, say so and return it unchanged.
+
+## Example
+
+Before:
+
+&gt; Here's the thing: our app was slow. Not a little slow. Painfully slow. So what did we do? We rewrote the search in two weeks, cutting load time from 4 seconds to 1, underscoring our commitment to users. Don't get me wrong, it wasn't easy. But speed isn't a feature. It's respect.
+
+After:
+
+&gt; Our app was painfully slow, so we spent two weeks rewriting the search. It used to take 4 seconds to load and now it takes 1.</div>
       </div>
       <div class="tline sp"></div>
     </div>
