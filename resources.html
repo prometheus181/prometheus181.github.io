@@ -576,6 +576,7 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
       <div class="tline">14 epiphonema            <span class="dim">Ends the paragraph on a line that's trying to sound deep.</span></div>
       <div class="tline sp"></div>
       <div class="tline">   A Claude Code skill. Claude takes these 14 signs of AI writing out of anything you give it.</div>
+      <div class="tline">   It also clears invisible characters and the names saved inside Word files.</div>
       <div class="tline dim">   1. press [copy]  skill below</div>
       <div class="tline dim">   2. in claude code: save this as ~/.claude/skills/unslop-writing/SKILL.md</div>
       <div class="tline dim">   3. new session, then: unslop this caption</div>
@@ -588,7 +589,7 @@ Put a photo or video inside very heavy letters (`background-clip: text` with the
         <div class="tline sp"></div>
         <div class="tline" id="unslop-writing-md">---
 name: unslop-writing
-description: Use when writing, rewriting or checking any text a person will read (posts, captions, emails, essays, cover letters, blog posts, landing pages, scripts), or when someone says it sounds like AI, sounds like ChatGPT, or asks to make it sound human. Covers 14 signs of AI writing - nominalization, copula avoidance, elegant variation, weasel wording, metadiscourse, chiasmus, asyndetic tricolon, parataxis, the -ing tail, negative parallelism, hypophora, anaphora, procatalepsis and epiphonema.
+description: Use when writing, rewriting or checking any text a person will read (posts, captions, emails, essays, cover letters, blog posts, landing pages, scripts), or when someone says it sounds like AI, sounds like ChatGPT, or asks to make it sound human. Also clears invisible characters and Word file metadata. Covers 14 signs of AI writing - nominalization, copula avoidance, elegant variation, weasel wording, metadiscourse, chiasmus, asyndetic tricolon, parataxis, the -ing tail, negative parallelism, hypophora, anaphora, procatalepsis and epiphonema.
 ---
 
 # Unslop writing: 14 signs
@@ -642,6 +643,39 @@ Return only the finished text. If someone asks you to check their writing instea
 Once the signs are gone it should still sound like a person talking. Match how casual the piece is: a caption can joke and complain, a cover letter can be warm, and an essay can take a side. A plain sentence with an opinion in it sounds more human than a clever one: "My knee gave out at km 17 and I was furious about it."
 
 Use only feelings and details the writer gave you. When you're writing from scratch and they gave you almost none, write it with what you have, then add one line after the text asking for the detail that would help most, such as "What did the last 4 km feel like? I'll add it in."
+
+## Hidden characters and Word files
+
+Text copied from AI tools, web pages and PDFs can carry characters nobody can see. Word files also carry the author, company, app name and the names on comments and tracked changes. When you can run code, save the script below as clean.py in a temporary folder and use it to clear both. It follows fixed rules and changes no words. For pasted text, pipe the final version through it: `python3 clean.py &lt; in.txt`. For a Word file, run `python3 clean.py in.docx out.docx`, which keeps the original and the formatting.
+
+This does not remove Claude's own watermark. That one is in the choice of words, with no hidden characters, and anything Claude rewrites carries it too. Say so if someone asks.
+
+```python
+import re, sys, zipfile
+JOIN = "\u200b\u2060\u2061\u2062\u2063\u2064\ufeff\u00ad\u180e"
+SPACES = "\u00a0\u202f\u2007\u2009\u200a"
+def clean(t):
+    t = re.sub(f"[{JOIN}]", "", t)
+    t = re.sub(f"[{SPACES}]", " ", t)
+    # joiners are real in emoji and in Arabic, Persian and Indic text, so only drop them between Latin characters
+    t = re.sub("(?&lt;=[\\x20-\\u024f])[\u200c\u200d]+|[\u200c\u200d]+(?=[\\x20-\\u024f])", "", t)
+    # tag characters are real only inside flag emoji such as Scotland
+    return re.sub("(\U0001f3f4[\U000e0020-\U000e007f]+)|[\U000e0000-\U000e007f]", lambda m: m[1] or "", t)
+def clean_docx(src, dst):
+    with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as b:
+        for n in a.namelist():
+            d = a.read(n)
+            if re.match(r"docProps/(core|app|custom)\.xml$", n):
+                d = re.sub(r"(&lt;(?!/|\?)(?:\w+:)?(?:creator|lastModifiedBy|title|subject|description|keywords|category|Application|Company|Manager|Template|lpwstr)\b[^&gt;/]*&gt;)[^&lt;]*", r"\1", d.decode("utf8")).encode("utf8")
+            elif re.match(r"word/[^/]+\.xml$", n):
+                d = re.sub(r"(&lt;w:(?:t|delText)(?: [^&gt;]*)?&gt;)([^&lt;]*)", lambda m: m[1] + clean(m[2]), d.decode("utf8"))
+                # names on comments and tracked changes, replaced the way Word's own Document Inspector does it
+                d = re.sub(r'(\bw(?:15)?:(author|initials|userId)=")[^"]*', lambda m: m[1] + ("A" if m[2] == "initials" else "Author"), d).encode("utf8")
+            b.writestr(n, d)
+if __name__ == "__main__":
+    if len(sys.argv) == 3: clean_docx(*sys.argv[1:])
+    else: sys.stdout.write(clean(sys.stdin.read()))
+```
 
 ## When to leave it alone
 
@@ -742,6 +776,15 @@ After:
       <div class="tline sp"></div>
       <div class="tline">7  bklit ui                 <a href="https://ui.bklit.com" target="_blank" rel="noopener">ui.bklit.com</a></div>
       <div class="tline">   Every interactive chart you may possibly need.</div>
+      <div class="tline sp"></div>
+      <div class="tline">8  agentation               <a href="https://agentation.com" target="_blank" rel="noopener">agentation.com</a></div>
+      <div class="tline">   Click anything on your site and tell Claude exactly what's wrong with it.</div>
+      <div class="tline sp"></div>
+      <div class="tline">9  dialkit                  <a href="https://dialkit.dev" target="_blank" rel="noopener">dialkit.dev</a></div>
+      <div class="tline">   Sliders for your buttons and animations, so you just drag until it looks good.</div>
+      <div class="tline sp"></div>
+      <div class="tline">10  amoeba                  <a href="https://useamoeba.com" target="_blank" rel="noopener">useamoeba.com</a></div>
+      <div class="tline">   Open your friend's agent and prompt inside their chat. I'm one of the people building it.</div>
       <div class="tline sp"></div>
     </div>
     <div class="mpanel" id="d-3" hidden>
