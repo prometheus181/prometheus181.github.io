@@ -33,6 +33,7 @@
       <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-3">design tools</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-4">ux principles</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-5">unslop writing</button>
+      <button class="mtab" type="button" aria-expanded="false" aria-controls="cc-6">design styles</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="d-1">great websites</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="d-2">vibecoder tools</button>
       <button class="mtab" type="button" aria-expanded="false" aria-controls="d-3">font</button>
@@ -694,6 +695,300 @@ Before:
 After:
 
 &gt; Our app was painfully slow, so we spent two weeks rewriting the search. It used to take 4 seconds to load and now it takes 1.</div>
+      </div>
+      <div class="tline sp"></div>
+    </div>
+    <div class="mpanel" id="cc-6" hidden>
+      <div class="tline sp"></div>
+      <div class="tline">1  constructivism        9  cybercore             17 conceptual sketch</div>
+      <div class="tline">2  wabi-sabi             10 grunge                18 y2k</div>
+      <div class="tline">3  acid graphics         11 bohemian              19 scrapbook</div>
+      <div class="tline">4  surrealism            12 synthwave             20 bauhaus</div>
+      <div class="tline">5  psychedelic           13 swiss design          21 neo-brutalism</div>
+      <div class="tline">6  luxury typography     14 maximalism            22 cyberpunk</div>
+      <div class="tline">7  memphis               15 ethereal</div>
+      <div class="tline">8  victorian             16 pixel art</div>
+      <div class="tline sp"></div>
+      <div class="tline">   A Claude Code skill. Tell it what your site is for and pick a style, and it builds the site in that style.</div>
+      <div class="tline">   If you have an image generator it uses that for the background art. If not, it draws the art in code.</div>
+      <div class="tline dim">   1. press [copy]  skill below</div>
+      <div class="tline dim">   2. in claude code: save this as ~/.claude/skills/design-styles/SKILL.md</div>
+      <div class="tline dim">   3. new session, then: build me a cyberpunk website for my food delivery app</div>
+      <div class="tline sp"></div>
+      <div class="skillbar">
+        <button class="btn" data-copy="design-styles-md" type="button">[copy]  skill</button>
+        <button class="btn" data-view="design-styles-md" type="button">[view]  skill</button>
+      </div>
+      <div class="skillmd" hidden>
+        <div class="tline sp"></div>
+        <div class="tline" id="design-styles-md">---
+name: design-styles
+description: "Use when someone wants a website, landing page, app screen or redesign in a named visual style, asks which style would suit a business, or says a page looks plain or generic and wants a stronger look. Styles: Bauhaus, Cybercore, Neo-brutalism, Scrapbook, Surrealism, Y2K, Pixel art, Synthwave, Psychedelic, Memphis, Constructivism, Grunge, Swiss design, Acid graphics, Maximalism, Luxury typography, Conceptual sketch, Ethereal, Bohemian, Victorian, Cyberpunk, Wabi-sabi."
+---
+
+# Design styles
+
+## The idea
+
+The style lives in the type, buttons, panels and layout. With the artwork removed, someone should still name the style from the headline, nav and one button. Build those first. Use the style's well-known colours and shapes at full strength, and put your originality into the subject: the business's own object, words and small tool. Quiet styles (Wabi-sabi, Ethereal, Swiss design, Luxury typography) get their strength from scale, space and material, never extra effects.
+
+## Steps
+
+1. **Get the business and the style.** Learn what it sells, to whom, and what a visitor should do. Ask only for what is missing. If no style is given, suggest three, with a reason each. If you cannot ask, pick one and say so.
+2. **Write the real copy.** Use the facts given: a headline of two to five words, one or two sentences of support, and buttons that name the action, such as "Book a table". Invent a plausible name and sample prices if none are given. Put unknown addresses, phones and hours in square brackets. List inventions in your reply. Show reviews, customer counts and awards only if the person supplied them.
+3. **Plan the first screen.** First write one idea that joins the headline to the business's object, such as a gym's "Heavier" growing into a weight plate. The pair fills about half the screen. Add one working panel that does the business's job: a size picker with a live price, a booking form. Add a second only with room. Nothing covers the object's key detail.
+4. **Set the style as CSS variables.** Build one button, input, panel, selected state and divider, and reuse them.
+5. **Build the whole page.** Add three to five sections, such as how it works, prices and hours, then a footer. Arrange the parts differently in each. Repeat the giveaway in two or more. End with the main action.
+6. **Look at it.** Capture the first screen, then every section by scrolling, at 1440x900 and 390x844. Use every control. Fix covered words, clipped letters, headline lines that touch, one-word last lines, sideways scrolling, text over busy art and aimless empty areas. Look again.
+7. **Squint test.** A thumbnail should show one focal point, the main colour and the main button. Then hide the artwork. If you cannot name the style, push the headline, buttons and panels further; in a quiet style, scale and space.
+
+## Using a recipe
+
+- **Sizes** suit a 1600px screen. Scale big type and art with `clamp()`. On phones, halve borders, shadows, notches and gaps.
+- **Headline** gets the style's treatment. If drawn, keep the words in a real `h1`.
+- **Small text** is at least 16px, or 18 to 22px on desktop, in the body font.
+- **Phone** gets its own layout: headline, main action and a large crop of the object, all within the first 844px, then the working UI. Copy that points at the art needs it in view. Keep every nav link. Halve steep tilts.
+- **Fonts** are all on Google Fonts. Request the named weights, italics and stretch: `Anybody:wdth,wght@125,750;150,900` or `Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500`.
+- **Fit the business.** Keep the palette, type, UI and giveaway. Change the object, controls and arrangement.
+
+## Artwork
+
+If you have an image generator, use it for background art only. Describe the scene, light, palette and empty space. Ask for no text, logos or interface; crop out stray lettering. Put all words and controls on top in HTML.
+
+Without one, draw the art in SVG, canvas or CSS. Make one large object in the style's technique, such as engraved lines or halftone, with correct proportions and one light source. View it alone at full size. Redraw it if a stranger could not name it.
+
+## Accessibility
+
+- Contrast: 4.5 to 1 for normal text, 3 to 1 for large text and control edges. Text over art gets a solid label or panel.
+- Use real `button`, `a`, `input` and `label` elements, at least 44px to tap.
+- Give every control a clear keyboard focus ring.
+- Mark the selected state with a shape or fill as well as a colour.
+- Under `prefers-reduced-motion`, show a good still version.
+- Useful pictures get alt text; decorative art gets `aria-hidden="true"`.
+
+# The 22 recipes
+
+Each trap names the common mistake, then the fix. Text on coloured fills is the palette's darkest or lightest colour.
+
+## Bauhaus
+
+- **Palette:** `#f7e3bd` cream paper. `#14120f` bars, type. `#e3200f` giant circle, active tab. `#fdb913` info block. `#0b4ea6` main button, quarter circle.
+- **Fonts:** Display: Jost 800, lowercase, -0.022em. Body: Jost 600.
+- **Layout:** Off-centre 72px black bars split the page into unequal colour blocks. A huge headline overlaps a cropped circle.
+- **UI:** Flat. Button: blue, cream text, no border, square corners, label left. Choices: 150px circle, square and quarter circle (radius `0 150px 0 0`), 8px black borders; selected fills black. Phone rows: 22px black dividers.
+- **Art:** SVG circle, half circle, quarter circle and triangle, cropped by the edges, under light `feTurbulence` grain.
+- **Giveaway:** Controls are themselves a circle, square and quarter circle.
+- **Trap:** Mondrian rectangles or small scattered shapes. Use few shapes, very large.
+
+## Cybercore
+
+- **Palette:** `#f1f2ff` icy lilac ground. `#120a78` text. `#2b2bff` actions. `#cfd8ff` controls. `#a9dcff`, `#ff9be8` iridescent glints.
+- **Fonts:** Display: Michroma. Body: Chakra Petch 600, 700.
+- **Layout:** Wide chrome-framed input or tool, centred under a wide slanted headline. Two framed data panels below.
+- **UI:** Panels: `#f3f5ffe0`, 34px grid lines in `#5b6bff2e`, two opposite corners cut 43px with `clip-path`. Small buttons: blue, white text, 14px cuts. Input: 70px radius, white to `#e6ebff`. Rows: 3px blue rules.
+- **Art:** Nest two shapes: outer white, indigo, cyan, pink, lilac gradient; inner fill inset 14px. White highlights, blurred ribbons, perspective grid floor.
+- **Giveaway:** Liquid iridescent chrome frames around working controls.
+- **Trap:** Dark neon, or frosted glass on purple. Keep it bright, icy and metallic.
+
+## Neo-brutalism
+
+- **Palette:** `#ffd400` page. `#000000` borders, shadows, text. `#ff2e83` headers, price, black text. `#0b3dff` selected, title band, white text. `#b4f000` main button. `#ffffff` cells.
+- **Fonts:** Display: Archivo Black. Body: Work Sans 700.
+- **Layout:** Oversized outlined object between boxed nav and full-width name-and-price band. Order panel at right.
+- **UI:** 6 to 7px solid black borders, square corners. Panel shadow `16px 16px 0 #000`; button `9px 9px 0 #000`. Nav cells touch, split by 7px lines. Option grid: 6px gaps on black. Unavailable: pink diagonal slash.
+- **Art:** The business's object in SVG: flat fills, 8 to 10px black round-joined strokes, solid black ground shadow. Add a 28-point starburst.
+- **Giveaway:** Hard black shadows with zero blur, even on the headline.
+- **Trap:** Thin borders, pastels and rounded cards. Use one huge object.
+
+## Scrapbook
+
+- **Palette:** `#ae7e52` kraft page. `#f0e4cb` torn paper. `#1c2233` ink. `#1c3054` navy scrap. `#233e34` main button. `#b3261e` logo, small actions.
+- **Fonts:** Display: Caveat Brush mixed with Special Elite. Body: Special Elite. Notes: Caveat 700.
+- **Layout:** Each headline word on its own overlapping scrap at left. A big taped picture and keepsakes at right.
+- **UI:** Buttons: torn strips, `#fff3d8` text, turned -1.5deg. Inputs: 3px ink border, radius `225px 14px 255px 12px/12px 225px 14px 255px`. Scraps tilt 1 to 4deg with `drop-shadow(0 12px 12px #3a1c0880)`.
+- **Art:** Roughen SVG paper with `feTurbulence` and `feDisplacementMap`, with a larger near-white copy behind as torn fibre. Add tape, stamps, postmarks, framed scenes.
+- **Giveaway:** White torn fibre edges on every scrap, including buttons.
+- **Trap:** Clean rectangles merely tilted. Edges, overlaps and shadows must feel physical.
+
+## Surrealism
+
+- **Palette:** `#6792b5` sky. `#b2adac` cloud. `#9e5d28` wood. `#0d1a2e` all text. `#a9c22e` one odd green, main button. `#f3d27c` to `#a86f1c` brass.
+- **Fonts:** Display: Playwrite DK Loopet 400. Body: Karla 600.
+- **Layout:** One believable room fills the screen, and its objects are the interface. Options stand in a row; the chosen one opens.
+- **UI:** Labels: brass plates, 6px radius, `linear-gradient(150deg,#f3d27c,#c98f2c 45%,#e9bd5b 70%,#a86f1c)`, `box-shadow: 0 0 0 2px #6d3f0c`. Words sit on the light part. Main button: green trapezoid floor mat, 4px ink line inset.
+- **Art:** SVG room: sky on walls and ceiling, roughened blurred-ellipse clouds, plank floor to one vanishing point. Gradient-built objects, one tilted 7deg above its shadow.
+- **Giveaway:** An ordinary object replaces a letter in the headline, lit realistically.
+- **Trap:** Random dreamy collage. Break one rule of reality; keep light, shadow and perspective correct.
+
+## Y2K
+
+- **Palette:** `#12a5ff` secondary buttons. `#ff2f9b` main button, headline outline. `#8fdc0a` lime accent. `#ff8a0f` icons. `#06296b` text. `#d3f5ff` screen fill.
+- **Fonts:** Display: Audiowide with `skewX(-8deg)`. Body: M PLUS Rounded 1c 800.
+- **Layout:** Chrome headline inside a tilted orbit ring at left. Two fat candy-plastic devices lean apart at right.
+- **UI:** Pill buttons: `linear-gradient(#d3006f,#ff2f9b 60%,#ffb3e2)`, inset 2px `#d3006f` ring, white highlight over the top 42%. Large white labels with a `#d3006f` text shadow. Panels: white to pale blue, 34px radius, inset 3px `#0a63b8`. Nav: one silver gradient pill.
+- **Art:** Stack SVG text: navy stroke, pink stroke, chrome fill (white, `#8fbfe8`, hard jump to `#3f77b4`, white). Four-point sparkles and bubbles on aqua.
+- **Giveaway:** A hard white shine across every button top.
+- **Trap:** Glass panels or pastel vaporwave. Keep plastic opaque, saturated and glossy.
+
+## Pixel art
+
+- **Palette:** `#fff3d6` background. `#2b1012` text, outlines. `#2546f0` main button, selection. `#d04a16` headline shadow. `#ffc53d` sun. `#3fa34d` grass.
+- **Fonts:** Press Start 2P at multiples of 8px. Body: 16px, line height 1.8, short lines.
+- **Layout:** Huge blocky word and controls at left, one giant sprite at right, above a full-width pixel ground strip.
+- **UI:** Square corners. Notched outline: `box-shadow: -10px 0, 10px 0, 0 -10px, 0 10px` in `#2b1012`. Button bevel: `inset 0 10px #6f8cff, inset 0 -10px #1527a0`. Selected: blue outline. Phones: 6px blocks.
+- **Art:** Sprites as text grids, one character per colour, drawn as SVG rects with `shape-rendering: crispEdges`. About 7 flat colours, stepped shading, a dithered sun.
+- **Giveaway:** Everything, borders included, sits on one visible pixel grid.
+- **Trap:** A pixel font on a normal site, or mixed pixel sizes. Step every curve and gradient. Keep it bright.
+
+## Synthwave
+
+- **Palette:** `#16042f` background. `#ff1fae` glow, grid. `#7df6ff` secondary text. `#ffe14a` prices, sun top. `#ff4f6a` mid-sunset. `#1b0438` panels.
+- **Fonts:** Display: Exo 2 italic 900. Logo: Mr Dafoe. Body: Oxanium 600.
+- **Layout:** Stacked chrome headlines at left overlap a giant setting sun at right. The grid floor holds the action panel.
+- **UI:** Neon-tube panels: 4px `#ffd1f2` border, 18px radius, 4px `#ff2fb8` rings inside and out, `0 0 54px #ff1faecc` glow. Steppers: 3px `#3fe9ff`. Button: yellow-to-pink sunset gradient, dark purple label, stripes along the bottom.
+- **Art:** SVG sun with gaps that thicken downward, palm silhouettes, perspective grid. Faint scanlines: 3px clear, 2px `#0a001a2e`.
+- **Giveaway:** Chrome letters with their own horizon: blue to white, hard cut to purple, pink, orange.
+- **Trap:** Vaporwave pastels or a plain purple glow. It needs sun, grid and chrome.
+
+## Psychedelic
+
+- **Palette:** `#4d0066` ground, button text. `#ffe000` lettering, main button. `#ff6f00` lower letter fill, second button. `#e6007e` bands, nav button. `#ffffff` small details.
+- **Fonts:** Display: Spicy Rice. Body: Darker Grotesque 800, set large.
+- **Layout:** One warped headline fills the bottom half edge to edge. The business's object, large, whole and melting, sits above it with small copy beside.
+- **UI:** Every edge curves, with no shadows. Buttons: wobbly SVG blobs, flat fill, 6px contrasting stroke. Dividers: wavy triple bands. Sliders: 13px round-capped waves.
+- **Art:** Bend type, as SVG paths, between two sine curves. Stack fat strokes behind: pink, yellow, orange, purple. Draw the object in the same flat wavy stripes, with drips that end in round drops.
+- **Giveaway:** Letters swell to fill their wavy container, echoed by concentric outlines.
+- **Trap:** Tie-dye gradients, or groovy type on a straight line. Keep colours flat; warp the letters.
+
+## Memphis
+
+- **Palette:** `#0b0b0b` outlines, shadows, header. `#fff3df` panels, pattern ground. `#ff86b6` main button, cards. `#ffe169` cards, highlights. `#57d3c2` cards, backdrop. `#ff5a3c` accents.
+- **Fonts:** Display: Dela Gothic One. Body: Outfit 600 to 800.
+- **Layout:** Tall patterned side panel beside a black header and three cards with different tops: arch, zigzag, steps.
+- **UI:** 5px solid black borders, square corners. Shadows `14px 14px 0` on panels, `7px 7px 0` on buttons. Pair square and round controls. Frame cream panels in pattern.
+- **Art:** SVG patterns in black on cream: terrazzo chips, squiggles, 26px checks, 16px stripes. Objects from triangles, half circles and rectangles, 6px outlines.
+- **Giveaway:** Black-and-cream squiggles butting against flat pastel shapes.
+- **Trap:** Neo-brutalism with softer colours. Use varied silhouettes and several patterns.
+
+## Constructivism
+
+- **Palette:** Three colours only. `#e81c0c` beams, disc, bars. `#0e0d0c` ground, type, panels. `#f3dfc1` paper, reversed type. On red, use large, heavy type.
+- **Fonts:** Big Shoulders 900 and 800, uppercase.
+- **Layout:** Headline, form and data card all tilt at -13deg. Stacked bars run off the left edge, against a level nav. On phones, use about -7deg and rotate each block, not the section.
+- **UI:** Square corners, flat. Bars butt together: black on cream, cream on red. Nav ends cut to a 20px slant. Black input joined to a cream button. Rows: 4px cream rules. Meters: `skewX(-13deg)` blocks. The main action is red with large cream type. Separate touching reds with a cream edge.
+- **Art:** SVG: large red disc, red wedges fanning from one point, triple cream stripes, light grain. Gears, a lattice tower or the business's own tool from polygons.
+- **Giveaway:** Everything important shares one steep angle, working controls included.
+- **Trap:** A level page with one tilted picture. Tilt the headline and form too. Use industrial shapes, the site's own alphabet and no political symbols.
+
+## Grunge
+
+- **Palette:** `#161312` ink, strips. `#e8dfcb` paper, reversed type. `#c81c14` spot colour, buttons. `#f7f3e9` torn lip.
+- **Fonts:** Display: Anton, uppercase. Body: Special Elite. Scrawl: Permanent Marker.
+- **Layout:** Each headline line on its own torn strip, overlapping, tilted -2 to 3deg, over a full-bleed photocopy.
+- **UI:** Torn panels with `drop-shadow(0 8px 7px #000a)`. Red buttons roughened by `feTurbulence` .045 and `feDisplacementMap` scale 9. Hand-drawn 4px checkboxes, red X. Tape on corners.
+- **Art:** Threshold a canvas silhouette with noise into ink and paper speckle. Multiply a misaligned red shape over it. Tear edges with layered noise, leaving a pale lip. Scratch the type.
+- **Giveaway:** Headline sliced with `clip-path`, slices shifted 11px and -4px like a scanner slip.
+- **Trap:** A texture behind crisp boxes. Damage the type and edges too.
+
+## Swiss design
+
+- **Palette:** `#ffffff` ground. `#000000` type, rules, filled cells. `#e30613` one accent: action, active item.
+- **Fonts:** Host Grotesk. Display: 700, -.065em. Body: 600, -.02em.
+- **Layout:** One giant tight figure, about 566px tall, spans the text columns above an 8px rule. Details align to the same columns. A 400px art strip runs off the right.
+- **UI:** Square corners, flat. Input: 4px solid black, flush 92px red arrow button. Data cells: solid black, 6px gaps; empty ones 3px inset outline. List rules: 4px.
+- **Art:** SVG quarter-circle arcs, 80px strokes on an 80px module, alternating red and black with solid 80px bars.
+- **Giveaway:** A real number set as the picture, flush left on the grid.
+- **Trap:** Minimal white page, small grey text. Make the scale jump violent, all text black.
+
+## Acid graphics
+
+- **Palette:** `#8dff00` panel fill, text on black. `#000000` ground, type, buttons. `#ffffff`, `#c9ced2`, `#15181a` chrome.
+- **Fonts:** Anybody. Display: 900 at 150% stretch. Body: 750 at 125%.
+- **Layout:** One pinched, spike-cornered green panel fills the screen over black chaos. Spiked dial or object left, controls right.
+- **UI:** Panel: SVG path with inward-curving sides, 20px chrome stroke over 60px black. Buttons: same pinched shape, black, green text. Round controls: 10-point spiked bursts.
+- **Art:** SVG stars with curved valleys and hard-stop white, black and green gradients. Wireframe sphere, mesh waves. Warp headlines by scaling each letter's height, tallest at the ends.
+- **Giveaway:** Pinched, spiky-cornered shapes holding warped type.
+- **Trap:** Cyberpunk neon or Y2K chrome. Keep green flat and dominant, text free of glow.
+
+## Maximalism
+
+- **Palette:** `#3a0730` plum panel. `#2a0422` outlines, text. `#fff0d2` labels. `#f2b32b` gold trim. `#ff9fb8` selected. `#c30f3f` stripes.
+- **Fonts:** Display: Elsie Swash Caps 900. Names: Elsie 900. Body: Outfit 600.
+- **Layout:** Pattern on every surface. A huge sticker headline overlaps the scene. One ornate gold frame holds the task.
+- **UI:** Labels: solid cream, 4px `#2a0422` border, 4px gold outline. Pills: 30 to 40px radius on patterned rows. Selected: pink, 7px `#ff5a45` outline.
+- **Art:** CSS trellis, stripes, scalloped edges. SVG leopard spots and flowers. Layered gold frame with shells. Headline: stacked 44px and 22px text strokes, offset crimson and green copies.
+- **Giveaway:** Clashing prints touching, trimmed in ink and gold.
+- **Trap:** Random clutter. Repeat one trim everywhere; keep text on solid labels.
+
+## Luxury typography
+
+- **Palette:** `#070504` ground, panels, text on cream. `#fbeedb` type, buttons, selected row. `#6b4632` low glow. `#c9853f` tiny lit windows only.
+- **Fonts:** Bodoni Moda 500, italic for labels and buttons. Giant letters only: `font-variation-settings:'opsz' 96`.
+- **Layout:** One short word fills the full width at 560 to 760px, letters touching, above copy at bottom left and a table at bottom right. The word is the object: put the business inside or behind it. Set any other headline words small in a gap. On phones, stack the word in two parts and leave clear space below it.
+- **UI:** Square corners, flat. Button: cream fill, black italic 34px, 76px high, thin arrow. Table: black, 1.5px cream rules, 72px rows; selected inverts. Active nav item: 2px underline.
+- **Art:** SVG text placed letter by letter, joined by a 4px hairline. Behind: dusk gradient, layered dark ridges, small amber windows.
+- **Giveaway:** Huge thick-and-thin letters joined by a hairline.
+- **Trap:** Small centred serif, gold, wide-spaced capitals. Let the word fill the screen.
+
+## Conceptual sketch
+
+- **Palette:** `#f6f5f1` paper. `#1a1a1c` text, lines. `#ff6a13` main button, chosen part, underline. `#2f6bff`, `#17a05a`, `#ffc814` option swatches only.
+- **Fonts:** Display: Caveat Brush. Body: Architects Daughter.
+- **Layout:** Big product drawing runs off the right. Arrows, dimension line and notes tie the interface to its parts.
+- **UI:** Boxes: double SVG strokes, 3 to 6px, corners overshooting 9px. Buttons add zigzag marker fill past the outline. Selected: a drawn ring. Checkbox: an orange tick.
+- **Art:** The object in SVG: doubled outlines, clipped hatching, construction lines, one orange part. Pencil edge: `feTurbulence` .035, `feDisplacementMap` scale 5.
+- **Giveaway:** Designer's arrows and measurements pointing at real parts.
+- **Trap:** A childish doodle or wireframe. Draw accurate proportions, shading and detail.
+
+## Ethereal
+
+- **Palette:** `#f3dff0` ground. `#fff8fc` fog, glows. `#43205f` headline, `#4a2468` body text. `#d9c1ff`, `#ffbfdc`, `#ffd3a8` button gradient, halo.
+- **Fonts:** Display: Jost 100 to 200, very large, tight tracking. Body: Jost 400.
+- **Layout:** Thin giant headline left, one glowing object floating right with air around it, clear of the letters. White fog below.
+- **UI:** Edges fade out. Choices: 204px circles, white radial gradients vanishing by 71%. Selected: cream, peach and pink, 50px glow, plum mark. Button: 50px radius, pastel gradient, plum text, outer glow, inset white blur. Put choices on the coloured part of the sky, not on white fog.
+- **Art:** Pastel sky, blurred ridges, 38px-blur fog, soft rays. The object in translucent SVG gradients, folds as clear soft shadows, edges dissolving with no outline, ringed by a blurred halo.
+- **Giveaway:** Pale rainbow halo around a weightless object.
+- **Trap:** Purple tech gradient or glass cards. Keep edges misty, text dark plum.
+
+## Bohemian
+
+- **Palette:** `#f3e2c1` linen panel. `#b54422` bands, button, stitches; large bold labels on it. `#a93a1b` headline. `#e9a63f` selected row. `#4a5c30` accents. `#3a1b14` text, outlines.
+- **Fonts:** Display: Rakkas. Body: Averia Serif Libre 700.
+- **Layout:** The interface is a woven hanging on a wooden rod at left, over a sunlit room.
+- **UI:** Button and selected row: flat fill, short ends cut into 9px zigzag teeth. Dividers: 3px dashed `#b54422`. Thumbnails: arched tops. Panel shadow: `14px 18px 16px rgba(48,18,6,.55)`.
+- **Art:** Canvas weave: nested stepped diamonds in 4x3px blocks, triangle edging, thread noise. SVG knotted fringe. Room: clay gradient, slanted light, rattan, leaves.
+- **Giveaway:** Woven bands and knotted fringe finishing the panel itself.
+- **Trap:** Beige minimalism with pampas grass. Keep the pattern saturated.
+
+## Victorian
+
+- **Palette:** `#5a101b` frame, nameplate. `#f8ebc9` to `#ecd5a0` paper. `#e0b252` gilt lines. `#1f4030` main button. `#7d1522` headline. `#2a0f0b` ink.
+- **Fonts:** Display: Abril Fatface. Nameplate: Diplomata SC. Body: IM Fell English, 20px or larger. Greeting: Pinyon Script.
+- **Layout:** One framed paper sheet fills the screen. Nameplate breaks its top edge; arched headline spans two full columns. Split the nav either side of the nameplate, above the low ends of the arch. On phones, arch two short lines.
+- **UI:** Panels and buttons: SVG plaques, scooped corners (14 to 30px), 4 to 5px border, thin second line inside. Sheet: 5px gilt edge, 11px inset oxblood rule. Fill gaps with rules and ornaments. Drop a corner scroll where a panel sits.
+- **Art:** Headline on an SVG `textPath` arc, stacked 11 times at 1px diagonal steps: dark, gold, red. Mirror one scroll corner to four. Draw the object as an engraving: contour lines of varying weight, one or two inks, no smooth gradients.
+- **Giveaway:** Arched red headline with a solid gold block shadow.
+- **Trap:** A wedding invite or Wild West poster. Keep it crowded, dark and gilded.
+
+## Cyberpunk
+
+- **Palette:** `#07060d` base, panels. `#fcee0a` headline, main action. `#19f0ff` borders, labels. `#ff1fa8` second border, dividers. `#ffffff` text.
+- **Fonts:** Display: Chakra Petch 700 italic. Body: Chakra Petch 500. Signs: Dela Gothic One.
+- **Layout:** Huge two-line slanted headline fills the top left. One dark panel low at the side, city and object clear of both. The panel goes under the headline, opposite the object.
+- **UI:** Panels: top-left and bottom-right corners cut 26px, 3px neon line, `#07060df5` fill, `drop-shadow(0 0 14px #19f0ff99)`. Draw the line as a larger shape behind, so it follows the cuts. Buttons: flat yellow, black text, cut corner. Nav tabs: slanted parallelograms. Focus rings go inside cut corners (negative `outline-offset`).
+- **Art:** Street-level canvas city: perspective grid, box buildings edged magenta left and cyan right, glowing vertical signs, 420 slanted rain strokes. Signs show the site's real product words or simple icons.
+- **Giveaway:** Yellow headline sliced into two or three bands shifted about 8% of letter height, still easy to read, with cyan and magenta copies behind.
+- **Trap:** Purple synthwave, or a dark city behind a plain headline. Yellow leads; type and panels carry the glitch.
+
+## Wabi-sabi
+
+- **Palette:** `#a99478` plaster wall. `#d6cbb6` clay tiles. `#362b24` selected tile, button, with `#f3e7d0` text. `#804e30` rusty rims. `#cb922a` mend only. `#271c14` ink.
+- **Fonts:** Display: Shippori Mincho 800. Body: Zen Kaku Gothic New 500 to 700.
+- **Layout:** One product, close up and cropped by the edge, fills half the screen. Calm headline and a few tiles on mostly bare wall.
+- **UI:** Tiles and buttons: clay slabs with slightly uneven edges, thin rust rim, `drop-shadow(3px 8px 8px #2b1a0c66)`, level.
+- **Art:** The product with real grain, worn edge and a visible repair. `feTurbulence` with `feDiffuseLighting` for its surface; the same, very faint, for plaster, and none behind body text. Fade the plaster out where text sits.
+- **Giveaway:** One honest flaw, mended in plain sight on the product: a gold seam, stitch or wooden key. It never crosses the letters.
+- **Trap:** Clean beige minimalism, or a stone-age look with everything cracked. Keep one flaw, real material and readable type.</div>
       </div>
       <div class="tline sp"></div>
     </div>
